@@ -1,0 +1,69 @@
+
+@Entry
+@Component
+struct Index {
+  @State currentIndex:number = 0;
+  @Builder
+  tabBulider(icon:string,selectIcon:string,name:string,index:number){
+    Stack({alignContent:Alignment.TopEnd}){
+      Column(){
+        Image(index==this.currentIndex?selectIcon:icon)
+          .height("70%")
+        Text(name)
+          .height("30%")
+      }
+      if (index==2){
+        Text("5")
+          .width(15)
+          .height(15)
+          .backgroundColor(Color.Red)
+          .borderRadius("50%")
+          .textAlign(TextAlign.Center)
+          .fontColor(Color.White)
+          .fontWeight(FontWeight.Bold)
+          .fontSize(10)
+      }
+    }
+    .onClick(()=>{
+      this.currentIndex = index;
+    })
+    .padding(2)
+  }
+
+  build() {
+   Tabs({index:$$this.currentIndex}){
+     TabContent(){
+       Column(){
+
+       }
+       .height('100%')
+       .width('100%')
+       .backgroundColor(Color.Pink)
+     }
+     .tabBar(this.tabBulider("https://m.mi.com/static/img/icon-home.c1947eda40.png","https://m.mi.com/static/img/icon-home-selected.598ca2c8f9.png","首页",0))
+
+     TabContent(){
+       Column(){
+
+       }
+       .height('100%')
+       .width('100%')
+       .backgroundColor(Color.Orange)
+     }
+     .tabBar(this.tabBulider("https://m.mi.com/static/img/icon-category.be93273636.png","https://m.mi.com/static/img/icon-category-selected.252b82a2d7.png","分类",1))
+
+     TabContent(){
+       Column(){
+
+       }
+       .height('100%')
+       .width('100%')
+       .backgroundColor(Color.Yellow)
+     }
+     .tabBar(this.tabBulider("https://m.mi.com/static/img/icon-star.d051789804.png","https://m.mi.com/static/img/icon-star-selected.52a68e3664.png","米圈",2))
+   }
+   .barPosition(BarPosition.End)
+    .height('100%')
+    .width('100%')
+  }
+}
